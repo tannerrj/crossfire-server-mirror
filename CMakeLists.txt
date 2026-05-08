@@ -9,7 +9,9 @@ option(TEST "Build tests (requires check)" OFF)
 option(EXTRAS "Build extra utilities" OFF)
 option(CRE "Build resource editor (requires Qt5)" OFF)
 
-if(NOT WIN32)
+if(WIN32)
+    set(CMAKE_EXE_LINKER_FLAGS "-static")
+else()
     set(BUILD_SHARED_LIBS ON)
 endif()
 
@@ -18,6 +20,9 @@ find_package(FLEX REQUIRED)
 find_package(Python COMPONENTS Interpreter Development)
 
 include_directories(include include/random_maps ${PROJECT_BINARY_DIR})
+if(WIN32)
+    set(CMAKE_INSTALL_PREFIX ".") # use directories relative to the binary's CWD
+endif()
 include(GNUInstallDirs)
 add_compile_definitions(
     CONFDIR="${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_SYSCONFDIR}/${CMAKE_PROJECT_NAME}"
@@ -26,6 +31,9 @@ add_compile_definitions(
     LOCALDIR="${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LOCALSTATEDIR}/${CMAKE_PROJECT_NAME}"
 )
 set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_FULL_LIBDIR}/${CMAKE_PROJECT_NAME}")
+if(WIN32)
+    set(CMAKE_INSTALL_BINDIR ".") # place binaries in the top level
+endif()
 
 # libcross {{{
 add_custom_command(OUTPUT arch_types_valid.cpp
