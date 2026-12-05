@@ -282,7 +282,7 @@ static method_ret spellbook_type_apply(object *book, object *applier, int aflags
                     "You recognise many of the words but this book is slightly beyond your comprehension.");
             else if (lev_diff < 5)
                 draw_ext_info(NDI_UNIQUE, 0, applier, MSG_TYPE_APPLY, MSG_TYPE_APPLY_FAILURE,
-                    "You recognise some of the words but this book is slightly beyond your comprehension.");
+                    "You recognise some of the words but this book is somewhat beyond your comprehension.");
             else if (lev_diff < 8)
                 draw_ext_info(NDI_UNIQUE, 0, applier, MSG_TYPE_APPLY, MSG_TYPE_APPLY_FAILURE,
                     "You recognise some of the words but this book is beyond your comprehension.");
