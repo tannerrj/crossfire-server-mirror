@@ -151,11 +151,12 @@ will be placed at random in the maze.
 			each recursive map.
 
   'difficulty_increase'	Sets how fast the difficulty increases.  This value
-			is a float - the default value is 1.0.  Reducing
+			is a float.  If it is not set, or is 0, the difficulty
+			is the same as dungeon_level.
 			This only applies to map without a default
 			difficulty set (but that could change in the
 			future).  For each level of a map, the difficulty
-			is set to depth * difficulty_increase.  Setting
+			is set to dungeon_level * difficulty_increase.  Setting
 			this parameter to 0.5 (or other values between 0
 			and 1) is a way to have deep dungeons that do not
 			increase in difficulty all that rapidly.
