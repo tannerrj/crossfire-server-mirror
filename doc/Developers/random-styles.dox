@@ -62,9 +62,10 @@ at this instant.
 
    Only subdirectories are allowed in this directory.  Each subdirectory
 must contain one or more files of the form filename_#
-where # is a non-negative integer.  The number indicates dungeon level.
-The style file with a # closest to the current dungeon level is used
-for choosing the monsters.
+where # is a non-negative integer.  The number indicates difficulty.
+The style file with a # closest to the difficulty of the random map is
+used for choosing the monsters.  The underscore is required:  if any file
+in the subdirectory does not have one, a file is picked at random instead.
 
 @section prms_special specialmaps
 

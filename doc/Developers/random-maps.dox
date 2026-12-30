@@ -81,9 +81,9 @@ See the main page ag @subpage page_random_map_styles "Random Map Styles".
   monsterstyle &lt;style&gt;  Load /styles/monsterstyles/&lt;style&gt;, if it exists.
 			If it doesn't exist, then it will look for a directory
 			of that name.  If it finds a directory, it will choose
-			a style based on dungeon_level.  It will pick the style
+			a style based on difficulty.  It will pick the style
 			with the name &lt;name&gt;_# with the # closest to the
-			dungeon_level.  Monster objects are copied from the
+			difficulty.  Monster objects are copied from the
 			style map, so you may form style maps with modified
 			monsters which are weaker or stronger than the default
 			archetype.A style of "none" causes no monsters to be
@@ -163,10 +163,15 @@ will be placed at random in the maze.
 
   'dungeon_level'	Another way of setting the map difficulty.  This
 			has no relation to the "difficulty" defined in
-			the <tt>common/*.c</tt> source code.  The effect is to pick
-			which monsters to use:  for example, if the
-			monsterstyle
-			is "humanoid" and the dungeonlevel is 9, the style
+			the <tt>common/*.c</tt> source code.  If 'difficulty' is not
+			set, dungeon_level is used as the difficulty.  If
+			'difficulty_increase' is set, the difficulty is instead
+			dungeon_level * difficulty_increase, rounded down, with a
+			minimum of 1.
+			The difficulty is used to pick which monsters to use:
+			for example, if the monsterstyle is "humanoid", the
+			dungeon_level is 9, and neither 'difficulty' nor
+			'difficulty_increase' is set, the style
 			map /styles/monsterstyles/humanoid/humanoid_9 will be
 			the style from which monsters are chosen.  After the
 			monsters are placed, the map
